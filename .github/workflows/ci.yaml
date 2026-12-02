@@ -11,6 +11,9 @@ jobs:
   ci-pipeline:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    strategy:
+      matrix:
+        java-version: [11.0.0, 12.0.0, 13.0.0]
 
     steps:
       - name: Checkout
@@ -20,7 +23,7 @@ jobs:
         uses: actions/setup-java@v6.2.0
         with:
           distribution: temurin
-          java-version: '25'
+          java-version: '{{matrix.java-version}}'
 
       - name: Create war
         run: mvn clean package
