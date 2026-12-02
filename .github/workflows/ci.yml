@@ -89,7 +89,7 @@ jobs:
     # 9. Trivy – Container Image Security Scan
     # ----------------------------------------------------
     - name: Run Trivy vulnerability scan
-      uses: aquasecurity/trivy-action@0.24.0
+      uses: aquasecurity/trivy-action@0.36.0
       with:
         image-ref: ${{ secrets.DOCKERHUB_USERNAME }}/test:latest
         format: 'sarif'
