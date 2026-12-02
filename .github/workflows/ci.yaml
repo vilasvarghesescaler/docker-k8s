@@ -1,0 +1,17 @@
+name: CI 
+
+on: 
+  push:
+    branches:
+      - master
+  
+  workflow_dispatch:
+
+jobs:
+  ci-pipeline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.1.0
