@@ -42,6 +42,6 @@ jobs:
         run: docker build -t scalerdemo:latest .
 
       - name: Push Docker image
-        run: docker push
+        run: docker push scalerdemo:latest
         
 
