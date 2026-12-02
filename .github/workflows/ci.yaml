@@ -39,9 +39,9 @@ jobs:
           password: ${{secrets.DOCKERHUB_TOKEN}}
 
       - name: Create docker image
-        run: docker build -t scalerdemo:latest .
+        run: docker build -t ${{secrets.DOCKERHUB_NAME}}/scalerdemo:latest .
 
       - name: Push Docker image
-        run: docker push scalerdemo:latest
+        run: docker push ${{secrets.DOCKERHUB_NAME}}/scalerdemo:latest
         
 
