@@ -31,5 +31,17 @@ jobs:
           name: application-build
           path: |
             **/target/*.war
+      
+      - name: Docker Login
+        uses: docker/login-action@v4.8.0
+        with:
+          username: ${{secrets.DOCKERHUB_NAME}}
+          password: ${{secrets.DOCKERHUB_TOKEN}}
+
+      - name: Create docker image
+        run: docker build -t scalerdemo:latest .
+
+      - name: Push Docker image
+        run: docker push
         
-        
+
