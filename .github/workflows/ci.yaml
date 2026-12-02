@@ -29,7 +29,7 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           name: application-build
-          path: 
+          path: |
             **/target/*.war
         
         
