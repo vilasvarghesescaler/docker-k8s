@@ -1,0 +1,8 @@
+name: Main Workflow
+on:
+  workflow_dispatch:
+jobs:
+  call-reusable-workflow:
+    uses: ./.github/workflows/reusable.yaml
+    with:
+      username: Akshay
